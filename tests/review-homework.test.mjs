@@ -13,9 +13,12 @@ test('merged geometry preserves15 original task identities, answers and drawings
  for(const t of geometryReview){
   assert.deepEqual(t.answer,old.get(t.id).answer);
   assert.equal(t.images.length,1);
-  const svg=fs.readFileSync(new URL('../'+t.images[0],import.meta.url),'utf8');
-  assert.match(svg,/<svg /);assert.match(svg,/<text /);
+  const image=fs.readFileSync(new URL('../'+t.images[0],import.meta.url));
+  if(t.images[0].endsWith('.svg')){assert.match(image.toString(),/<svg /);assert.match(image.toString(),/<text /);}
+  else assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
  }
+ assert.deepEqual(geometryReview.find(t=>t.id==='l3g3').images,old.get('l3g3').images);
+ assert.deepEqual(geometryReview.find(t=>t.id==='l3g9').images,old.get('l3g9').images);
 });
 
 test('function exercise keys include exact fractions, forbidden arguments and graph reading',()=>{

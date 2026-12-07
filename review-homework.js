@@ -127,7 +127,7 @@ export const geometryReview = [
       1
     ],
     "images": [
-      "geometry-review-media/l3g3.svg"
+      "lesson3-media/g3-diagram.png"
     ],
     "alt": "Чертёж к условию: AB = AD, BC = CD. ABCD - выпуклый четырёхугольник, проведена AC."
   },
@@ -175,7 +175,7 @@ export const geometryReview = [
       1
     ],
     "images": [
-      "geometry-review-media/l3g9.svg"
+      "lesson3-media/g9-diagram.png"
     ],
     "alt": "Чертёж к условию: AB = AC, AD - медиана к BC."
   }
