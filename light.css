@@ -172,3 +172,4 @@ noscript{max-width:1200px;margin:auto;color:var(--muted)}
 
 .graph-zoom-label{display:block;margin:0 0 12px;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.homework:not(:disabled){flex-shrink:0}}
+.homework[hidden] { display: none !important; }

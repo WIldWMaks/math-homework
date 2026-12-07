@@ -3,17 +3,17 @@ import {gradeVpr} from './vpr-grade.js';
 import {diagramSVG} from './tasks.js';
 import {newHomework} from './new-homework.js';
 import {lesson3} from './lesson3.js';
+import {geometryReview, functionsIntro} from './review-homework.js';
 const subjects = {
   algebra: {name:'Алгебра',theme:'Умножение многочленов',tasks:newHomework.algebra},
-  geometry: {name:'Геометрия',theme:'Признаки равенства треугольников',tasks:newHomework.geometry},
-  algebra2: {name:'Алгебра',theme:'Многочлены: практика и разложение на множители',tasks:newHomework.algebra2},
-  geometry2: {name:'Геометрия',theme:'Равнобедренный треугольник',tasks:newHomework.geometry2},
+  geometry: {name:'Геометрия',theme:'Все признаки равенства треугольников',tasks:geometryReview},
+  algebra2: {name:'Алгебра',theme:'Функции: формула, таблица и график',tasks:functionsIntro},
   algebra3: {name:'Алгебра',theme:'Функции и графики',tasks:lesson3.algebra},
-  geometry3: {name:'Геометрия',theme:'Третий признак и смешанные задачи',tasks:lesson3.geometry},
   ...vprSubjects,
 };
 function selectedWork(){
   const key=location.hash.slice(1);
+  if(key==='geometry2'||key==='geometry3')return 'geometry';
   return key==="vpr"||(key==="materials"&&teacher)||Object.hasOwn(subjects,key)?key:'algebra';
 }
 import {parseAnswer,isCorrect} from './checker.js';
@@ -101,6 +101,7 @@ function render(){
  if(!diagnostic){
    document.title=subject.name+' · Домашняя № '+number;
    const buttons=document.querySelectorAll('.homework');
+   buttons.forEach((button,index)=>{button.hidden=index>=3||(section==='geometry'&&index>0);});
    for(let i=0;i<3;i++){
      const button=buttons[i];
      button.disabled=false;
@@ -148,7 +149,7 @@ function renderTeacherSummary(){
 $('#materials-tab').hidden=!teacher;
 if(teacher){
  for(const [slug,title,themes] of [
-  ['algebra','Алгебра',['Умножение многочленов','Многочлены: практика и разложение на множители','Функции и графики']],
+  ['algebra','Алгебра',['Умножение многочленов','Функции: формула, таблица и график','Функции и графики']],
   ['geometry','Геометрия',['Признаки равенства треугольников','Равнобедренный треугольник','Третий признак и смешанные задачи']]
  ]){
   const card=document.createElement('article');card.className='material-card';
@@ -167,6 +168,11 @@ if(teacher){
   });
   $('#materials .materials-grid').append(card);
  }
+ const section=document.createElement('article');section.className='material-card';
+ const heading=document.createElement('h3');heading.textContent='Геометрия · Общая домашняя';section.append(heading);
+ const description=document.createElement('p');description.textContent='15 заданий на все признаки равенства треугольников';section.append(description);
+ const answers=document.createElement('a');answers.href='./materials/geometry-review-notes.pdf';answers.target='_blank';answers.rel='noopener noreferrer';answers.textContent='Решения · PDF';section.append(answers);
+ $('#materials .materials-grid').append(section);
 }
 document.querySelectorAll('[data-subject]').forEach(button=>button.addEventListener('click',()=>{location.hash=button.dataset.subject;}));
 for(const [route,variant] of Object.entries(vprSubjects)){
