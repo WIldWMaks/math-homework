@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="405" viewBox="0 0 570 405"><rect width="570" height="405" fill="white"/>
+<line x1="70" y1="300" x2="230" y2="65" stroke="#242938" stroke-width="3"/>
+<line x1="230" y1="65" x2="440" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="440" y1="300" x2="70" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="440" y1="300" x2="530" y2="300" stroke="#087e8b" stroke-width="3"/>
+<text x="50" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">A</text>
+<text x="225" y="45" font-family="Arial,sans-serif" font-size="22" fill="#242938">B</text>
+<text x="445" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">C</text>
+<text x="117" y="285" font-family="Arial,sans-serif" font-size="22" fill="#242938">α</text>
+<text x="385" y="285" font-family="Arial,sans-serif" font-size="22" fill="#242938">β</text>
+<text x="235" y="125" font-family="Arial,sans-serif" font-size="22" fill="#242938">γ</text>
+<text x="525" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">D</text>
+<text x="462" y="277" font-family="Arial,sans-serif" font-size="22" fill="#242938">δ</text>
+</svg>

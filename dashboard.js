@@ -5,17 +5,18 @@ import {newHomework} from './new-homework.js';
 import {lesson3} from './lesson3.js';
 import {geometryReview, functionsIntro} from './review-homework.js';
 import {parallelHomework} from './parallel-homework.js';
+import {triangleAnglesHomework} from './triangle-angles-homework.js';
 const subjects = {
   algebra: {name:'Алгебра',theme:'Умножение многочленов',tasks:newHomework.algebra},
   geometry: {name:'Геометрия',theme:'Все признаки равенства треугольников',tasks:geometryReview},
   geometry2: {name:'Геометрия',theme:'Параллельные прямые',tasks:parallelHomework},
+  geometry3: {name:'Геометрия',theme:'Сумма углов треугольника',tasks:triangleAnglesHomework},
   algebra2: {name:'Алгебра',theme:'Функции: формула, таблица и график',tasks:functionsIntro},
   algebra3: {name:'Алгебра',theme:'Функции и графики',tasks:lesson3.algebra},
   ...vprSubjects,
 };
 function selectedWork(){
   const key=location.hash.slice(1);
-  if(key==='geometry3')return 'geometry';
   return key==="vpr"||(key==="materials"&&teacher)||Object.hasOwn(subjects,key)?key:'algebra';
 }
 import {parseAnswer,isCorrect} from './checker.js';
@@ -105,7 +106,7 @@ function render(){
  if(!diagnostic){
    document.title=subject.name+' · Домашняя № '+number;
    const buttons=document.querySelectorAll('.homework');
-   buttons.forEach((button,index)=>{button.hidden=index>=3||(section==='geometry'&&index>1);});
+   buttons.forEach((button,index)=>{button.hidden=index>=3;});
    for(let i=0;i<3;i++){
      const button=buttons[i];
      button.disabled=false;
@@ -117,7 +118,7 @@ function render(){
  }
  $('#task-meta').textContent=diagnostic?'ВПР · 7 класс':'Домашняя № '+number+' · '+subject.tasks.length+' заданий';
  $('#assignment-title').textContent=subject.theme;
- if(!teacher)$('.answer-help').textContent=current==='geometry2'?'Числовые ответы проверяются автоматически. Решения доказательств сохраняются для проверки преподавателем.':section==='geometry'?'Запиши доказательство в тетради: соответствие вершин, равные элементы и признак. В поле введи число из последнего вопроса.':'';
+ if(!teacher)$('.answer-help').textContent=['geometry2','geometry3'].includes(current)?'Числовые ответы проверяются автоматически. Решения доказательств сохраняются для проверки преподавателем.':section==='geometry'?'Запиши доказательство в тетради: соответствие вершин, равные элементы и признак. В поле введи число из последнего вопроса.':'';
  const container=$('#tasks');container.replaceChildren();
  subject.tasks.forEach((task,index)=>{
   const card=document.createElement('article');card.className='task';card.dataset.taskId=task.id;
@@ -183,6 +184,12 @@ if(teacher){
   const link=document.createElement('a');link.href='./materials/geometry-parallel-'+suffix+'.pdf';link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;parallel.append(link);
  }
  $('#materials .materials-grid').append(parallel);
+ const angles=document.createElement('article');angles.className='material-card';
+ const anglesTitle=document.createElement('h3');anglesTitle.textContent='Геометрия · Сумма углов треугольника';angles.append(anglesTitle);
+ for(const [suffix,label] of [['slides','Презентация · PDF'],['notes','Объяснения и решения · PDF']]){
+  const link=document.createElement('a');link.href='./materials/geometry-angles-'+suffix+'.pdf';link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;angles.append(link);
+ }
+ $('#materials .materials-grid').append(angles);
 }
 document.querySelectorAll('[data-subject]').forEach(button=>button.addEventListener('click',()=>{location.hash=button.dataset.subject;}));
 for(const [route,variant] of Object.entries(vprSubjects)){

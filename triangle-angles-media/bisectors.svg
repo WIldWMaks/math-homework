@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="405" viewBox="0 0 570 405"><rect width="570" height="405" fill="white"/>
+<line x1="60" y1="300" x2="155.7681674242276" y2="146.7388948880242" stroke="#242938" stroke-width="3"/>
+<line x1="155.7681674242276" y1="146.7388948880242" x2="470" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="470" y1="300" x2="60" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="60" y1="300" x2="180.55361927028554" y2="233.1760376530898" stroke="#7546ef" stroke-width="3"/>
+<line x1="155.7681674242276" y1="146.7388948880242" x2="180.55361927028554" y2="233.1760376530898" stroke="#087e8b" stroke-width="3"/>
+<text x="40" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">A</text>
+<text x="150.7681674242276" y="131.7388948880242" font-family="Arial,sans-serif" font-size="22" fill="#242938">B</text>
+<text x="475" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">C</text>
+<text x="190.55361927028554" y="248.1760376530898" font-family="Arial,sans-serif" font-size="22" fill="#242938">M</text>
+<text x="55" y="365" font-family="Arial,sans-serif" font-size="22" fill="#242938">∠A = 58°</text>
+<text x="300" y="365" font-family="Arial,sans-serif" font-size="22" fill="#242938">∠B = 96°</text>
+</svg>

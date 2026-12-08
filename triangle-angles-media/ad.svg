@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="405" viewBox="0 0 570 405"><rect width="570" height="405" fill="white"/>
+<line x1="70" y1="300" x2="255" y2="65" stroke="#242938" stroke-width="3"/>
+<line x1="255" y1="65" x2="440" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="440" y1="300" x2="70" y2="300" stroke="#242938" stroke-width="3"/>
+<line x1="70" y1="300" x2="337.6956377437844" y2="170.04581010696938" stroke="#7546ef" stroke-width="3"/>
+<text x="50" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">A</text>
+<text x="250" y="45" font-family="Arial,sans-serif" font-size="22" fill="#242938">B</text>
+<text x="445" y="325" font-family="Arial,sans-serif" font-size="22" fill="#242938">C</text>
+<text x="347.6956377437844" y="170.04581010696938" font-family="Arial,sans-serif" font-size="22" fill="#242938">D</text>
+<text x="60" y="360" font-family="Arial,sans-serif" font-size="22" fill="#242938">AB = BC</text>
+<text x="260" y="360" font-family="Arial,sans-serif" font-size="22" fill="#242938">∠BAD = ∠DAC</text>
+</svg>
