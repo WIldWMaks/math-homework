@@ -4,16 +4,18 @@ import {diagramSVG} from './tasks.js';
 import {newHomework} from './new-homework.js';
 import {lesson3} from './lesson3.js';
 import {geometryReview, functionsIntro} from './review-homework.js';
+import {parallelHomework} from './parallel-homework.js';
 const subjects = {
   algebra: {name:'Алгебра',theme:'Умножение многочленов',tasks:newHomework.algebra},
   geometry: {name:'Геометрия',theme:'Все признаки равенства треугольников',tasks:geometryReview},
+  geometry2: {name:'Геометрия',theme:'Параллельные прямые',tasks:parallelHomework},
   algebra2: {name:'Алгебра',theme:'Функции: формула, таблица и график',tasks:functionsIntro},
   algebra3: {name:'Алгебра',theme:'Функции и графики',tasks:lesson3.algebra},
   ...vprSubjects,
 };
 function selectedWork(){
   const key=location.hash.slice(1);
-  if(key==='geometry2'||key==='geometry3')return 'geometry';
+  if(key==='geometry3')return 'geometry';
   return key==="vpr"||(key==="materials"&&teacher)||Object.hasOwn(subjects,key)?key:'algebra';
 }
 import {parseAnswer,isCorrect} from './checker.js';
@@ -36,14 +38,16 @@ function updateProgress(){
  const tasks=subjects[current]?.tasks;
  if(!tasks?.length)return;
  const isVpr=current.startsWith('vpr-');
+ const hasManual=tasks.some(t=>t.key?.manual);
  const count=tasks.filter(task=>{
    const item=state(task.id);
    return item.checked&&(task.key?.manual||grade(task,item.input));
  }).length;
- $('#progress-text').textContent=count+' из '+tasks.length+(isVpr?' выполнено':' решено');
+ $('#progress-text').textContent=count+' из '+tasks.length+(isVpr||hasManual?' выполнено':' решено');
  $('#progress').max=tasks.length;
  $('#progress').value=count;
- $('#progress').setAttribute('aria-label',isVpr?'Выполнено заданий':'Правильно решено');
+ $('#progress').setAttribute('aria-label',isVpr||hasManual?'Выполнено заданий':'Правильно решено');
+ $('#completion').textContent=tasks.some(t=>t.key?.manual)?'Все задания отправлены. Доказательства проверит преподаватель.':'Все задания решены верно.';
  $('#completion').hidden=isVpr||count!==tasks.length;
 }
 function keyLabel(key){
@@ -101,7 +105,7 @@ function render(){
  if(!diagnostic){
    document.title=subject.name+' · Домашняя № '+number;
    const buttons=document.querySelectorAll('.homework');
-   buttons.forEach((button,index)=>{button.hidden=index>=3||(section==='geometry'&&index>0);});
+   buttons.forEach((button,index)=>{button.hidden=index>=3||(section==='geometry'&&index>1);});
    for(let i=0;i<3;i++){
      const button=buttons[i];
      button.disabled=false;
@@ -113,7 +117,7 @@ function render(){
  }
  $('#task-meta').textContent=diagnostic?'ВПР · 7 класс':'Домашняя № '+number+' · '+subject.tasks.length+' заданий';
  $('#assignment-title').textContent=subject.theme;
- if(!teacher)$('.answer-help').textContent=section==='geometry'?'Запиши доказательство в тетради: соответствие вершин, равные элементы и признак. В поле введи число из последнего вопроса.':'';
+ if(!teacher)$('.answer-help').textContent=current==='geometry2'?'Числовые ответы проверяются автоматически. Решения доказательств сохраняются для проверки преподавателем.':section==='geometry'?'Запиши доказательство в тетради: соответствие вершин, равные элементы и признак. В поле введи число из последнего вопроса.':'';
  const container=$('#tasks');container.replaceChildren();
  subject.tasks.forEach((task,index)=>{
   const card=document.createElement('article');card.className='task';card.dataset.taskId=task.id;
@@ -173,6 +177,12 @@ if(teacher){
  const description=document.createElement('p');description.textContent='15 заданий на все признаки равенства треугольников';section.append(description);
  const answers=document.createElement('a');answers.href='./materials/geometry-review-notes.pdf';answers.target='_blank';answers.rel='noopener noreferrer';answers.textContent='Решения · PDF';section.append(answers);
  $('#materials .materials-grid').append(section);
+ const parallel=document.createElement('article');parallel.className='material-card';
+ const parallelTitle=document.createElement('h3');parallelTitle.textContent='Геометрия · Параллельные прямые';parallel.append(parallelTitle);
+ for(const [suffix,label] of [['slides','Презентация · PDF'],['notes','Объяснения и решения · PDF']]){
+  const link=document.createElement('a');link.href='./materials/geometry-parallel-'+suffix+'.pdf';link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;parallel.append(link);
+ }
+ $('#materials .materials-grid').append(parallel);
 }
 document.querySelectorAll('[data-subject]').forEach(button=>button.addEventListener('click',()=>{location.hash=button.dataset.subject;}));
 for(const [route,variant] of Object.entries(vprSubjects)){
